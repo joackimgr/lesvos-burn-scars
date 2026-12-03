@@ -1,0 +1,12 @@
+# Python environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Satellite and reference data (downloaded separately, see README)
+data/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
