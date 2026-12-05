@@ -99,6 +99,15 @@ New to remote sensing and GIS, so explain those from scratch.
   (`maps.effis.emergency.copernicus.eu/effis`, layer `ms:modis.ba.poly`, bbox lat-first).
   2022: one summer fire, Vatera 2,607 ha. Island 2022 summer run = 5,123 ha, so ~3,000 ha
   is farmland/grassland noise (mostly west and Kalloni plain).
+- **Noise filter (in `burned_area_stac`)**: keep a dNBR > 0.1 blob only if it contains a core
+  of >= 30 ha with dNBR > 0.27 AND NBR_before > 0.2 (the core had plants in June; salt pans,
+  wetlands and bare ground were the main false fires). Tuned on 2020, 2022-2024.
+  Island: 2022 = 2,080 ha (EFFIS 2,605), 2023 = 310 ha. Fair test on unseen 2025/2026:
+  0 and 229 ha outside EFFIS (pass mark < 500): PASS. Small/light fires (EFFIS 30-70 ha,
+  e.g. Petra 2020) are not detected: by design, the risk model will use EFFIS as labels.
+  Unexplained: a ~450 ha patch near 39.34 N 26.28 E (north coast) in 2020 and 2024.
+- Design and plan: `docs/superpowers/specs/2026-12-05-burn-noise-filter-design.md`,
+  `docs/superpowers/plans/2026-12-05-burn-noise-filter.md`.
 
 ## Remote-sensing notes
 - B8 = near-infrared (10 m), B12 = shortwave-infrared (20 m). Resample to a common grid.
