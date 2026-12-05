@@ -77,6 +77,15 @@ New to remote sensing and GIS, so explain those from scratch.
   Full tile downloads are ~1 GB, so prefer the Copernicus Browser's area download
   or reading only a window via STAC later.
 
+## STAC notes (step 8, `lesvos_scale_up.ipynb`)
+- Catalogue: Earth Search, `https://earth-search.aws.element84.com/v1`, collection
+  `sentinel-2-l2a`. Assets: `nir` = B08 (10 m), `swir22` = B12 (20 m), `scl` = SCL (20 m).
+- Lesvos spans tiles 35SLD (far west only, lon < ~25.96) and 35SMD (rest; Vatera is here).
+- Values are uint16. Reflectance = DN x 0.0001 ONLY. Do NOT also add the -0.1 offset
+  listed in `raster:bands`: items have `earthsearch:boa_offset_applied: True`, and a
+  pixel-by-pixel check against the browser export confirmed DN x 0.0001 matches.
+- Native grid is exactly 10 m, so the Vatera box is 738 x 740 px (not 725 x 734).
+
 ## Remote-sensing notes
 - B8 = near-infrared (10 m), B12 = shortwave-infrared (20 m). Resample to a common grid.
 - Healthy vegetation reflects NIR strongly; burned land reflects SWIR strongly.
