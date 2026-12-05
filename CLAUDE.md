@@ -85,6 +85,20 @@ New to remote sensing and GIS, so explain those from scratch.
   listed in `raster:bands`: items have `earthsearch:boa_offset_applied: True`, and a
   pixel-by-pixel check against the browser export confirmed DN x 0.0001 matches.
 - Native grid is exactly 10 m, so the Vatera box is 738 x 740 px (not 725 x 734).
+- Tile 35SMD alone covers the island (west edge x = 399960 m, about 25.84 E); island box
+  in UTM = (399960, 4311286, 469864, 4361819), 6990 x 5053 px, ~2-3 min per year.
+- About half of 35SMD passes cover only ~46% of the tile: filter
+  `s2:nodata_pixel_percentage < 5` before picking the lowest `eo:cloud_cover`.
+- L2A for Lesvos starts autumn 2017 in Earth Search: yearly runs start at 2018.
+- Yearly pair: clearest image 1-20 Jun vs clearest 20 Sep-10 Oct; blobs < 100 px (1 ha) dropped.
+  Vatera box: 2022 = 2,116 ha, other years 3-40 ha (2023: 215, regrowth in the old scar).
+- **Summer window only (decided).** Whole-year pairs failed on 2022: chestnut leaf-fall on
+  Mt Olympus and winter grass green-up look burned, and autumn pasture burns on dry grass
+  (most EFFIS fires on Lesvos, Oct-Nov, in the west) are barely detected. Out of scope for now.
+- Island-wide reference: EFFIS burnt areas via WFS
+  (`maps.effis.emergency.copernicus.eu/effis`, layer `ms:modis.ba.poly`, bbox lat-first).
+  2022: one summer fire, Vatera 2,607 ha. Island 2022 summer run = 5,123 ha, so ~3,000 ha
+  is farmland/grassland noise (mostly west and Kalloni plain).
 
 ## Remote-sensing notes
 - B8 = near-infrared (10 m), B12 = shortwave-infrared (20 m). Resample to a common grid.
