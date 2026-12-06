@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesvos burn history</title>
+  <meta name="description" content="Where fire has burned on Lesvos, year by year, from Sentinel-2 satellite images and the European fire record (EFFIS).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map" aria-label="Map of Lesvos"></div>
+
+  <section class="panel" aria-labelledby="title">
+    <h1 id="title">Lesvos burn history</h1>
+    <p class="lede">Where fire has burned on Lesvos, year by year, from Sentinel-2 satellite
+      images and the European fire record.</p>
+
+    <fieldset class="layers">
+      <legend class="visually-hidden">Layers</legend>
+      <label class="layer">
+        <input type="checkbox" id="toggle-detected" checked>
+        <span class="swatch swatch-detected" aria-hidden="true"></span>
+        <span>
+          <span class="layer-name">Burned areas we detected</span>
+          <span class="layer-note">Big summer fires, at 10 m detail</span>
+        </span>
+      </label>
+      <label class="layer">
+        <input type="checkbox" id="toggle-effis" checked>
+        <span class="swatch swatch-effis" aria-hidden="true"></span>
+        <span>
+          <span class="layer-name">Fires mapped by EFFIS</span>
+          <span class="layer-note">All mapped fires, including small and autumn ones.
+            Click one for its date and size.</span>
+        </span>
+      </label>
+    </fieldset>
+
+    <p class="year-summary" id="year-summary" aria-live="polite"></p>
+    <p class="status" id="effis-status" role="status"></p>
+
+    <details class="about">
+      <summary>About this map</summary>
+      <p>This is a learning project, not an emergency or warning system. Do not use it to
+        make safety decisions.</p>
+      <p>The red layer compares a June and a late-September Sentinel-2 image each summer and
+        keeps only areas with a strongly burned core of at least 30 ha. It misses small fires,
+        light grass fires and autumn burns, and some red patches may be harvested fields or
+        other changes rather than fire. The orange outlines come live from EFFIS and cover the
+        whole year.</p>
+      <p>Contains modified Copernicus Sentinel-2 data, via Earth Search (Element 84).
+        Fire perimeters: European Forest Fire Information System (EFFIS), European Commission
+        Joint Research Centre. Base map: OpenStreetMap contributors.</p>
+      <p><a href="https://github.com/joackimgr/lesvos-burn-scars">Source code and method on GitHub</a></p>
+    </details>
+  </section>
+
+  <nav class="timeline" aria-label="Year">
+    <div class="years" id="years" role="radiogroup" aria-label="Year"></div>
+    <div class="timeline-key" aria-hidden="true">
+      <span><i class="key key-detected"></i>Detected</span>
+      <span><i class="key key-effis"></i>EFFIS</span>
+      <span class="key-unit">hectares burned</span>
+    </div>
+  </nav>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
