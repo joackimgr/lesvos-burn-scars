@@ -6,14 +6,14 @@ const EFFIS_URL =
   "&bbox=38.95,25.83,39.40,26.65,EPSG:4326&outputformat=geojson&srsName=EPSG:4326";
 
 const map = L.map("map", { zoomControl: false });
-L.control.zoom({ position: "topright" }).addTo(map);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 18,
-  className: "basemap",
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-}).addTo(map);
-map.attributionControl.addAttribution(
-  "Copernicus Sentinel-2 (modified), EFFIS / JRC");
+            L.control.zoom({ position: "topright" }).addTo(map);
+            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+              maxZoom: 18,
+              className: "basemap",
+              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            }).addTo(map);
+            map.attributionControl.addAttribution(
+              "Copernicus Sentinel-2 (modified), EFFIS / JRC");
 
 const yearsEl = document.getElementById("years");
 const summaryEl = document.getElementById("year-summary");
