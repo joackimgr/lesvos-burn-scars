@@ -106,6 +106,9 @@ New to remote sensing and GIS, so explain those from scratch.
   0 and 229 ha outside EFFIS (pass mark < 500): PASS. Small/light fires (EFFIS 30-70 ha,
   e.g. Petra 2020) are not detected: by design, the risk model will use EFFIS as labels.
   Unexplained: a ~450 ha patch near 39.34 N 26.28 E (north coast) in 2020 and 2024.
+- **Yearly layers saved** (`save_burn_map`): `data/outputs/burn_maps/burned_<year>.tif`,
+  2018-2026, uint8 0/1, EPSG:32635, 10 m, top-left (399960, 4361820), LZW, ~730 KB each.
+  Hectares: 2018 0, 2019 0, 2020 415, 2021 92, 2022 2,080, 2023 310, 2024 515, 2025 0, 2026 229.
 - Design and plan: `docs/superpowers/specs/2026-12-05-burn-noise-filter-design.md`,
   `docs/superpowers/plans/2026-12-05-burn-noise-filter.md`.
 
