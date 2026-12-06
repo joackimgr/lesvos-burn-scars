@@ -109,6 +109,15 @@ New to remote sensing and GIS, so explain those from scratch.
 - **Yearly layers saved** (`save_burn_map`): `data/outputs/burn_maps/burned_<year>.tif`,
   2018-2026, uint8 0/1, EPSG:32635, 10 m, top-left (399960, 4361820), LZW, ~730 KB each.
   Hectares: 2018 0, 2019 0, 2020 415, 2021 92, 2022 2,080, 2023 310, 2024 515, 2025 0, 2026 229.
+- **Web map (step 9)**: `site/` (Leaflet, vanilla JS, no build), published by GitHub Pages
+  via `.github/workflows/pages.yml` at https://joackimgr.github.io/lesvos-burn-scars/ .
+  Layers: `site/layers/burned_<year>.png` (EPSG:3857, red 220,20,20 alpha 190) and
+  `site/layers/layers.json` (years, lat/lon bounds, hectares), made by the
+  "Web map layers" cells in `lesvos_scale_up.ipynb`. EFFIS is fetched live in the browser
+  (CORS allowed). Yearly update: rerun the yearly loop + layer cells, commit, push.
+  Repo is public (MIT). Design: `docs/superpowers/specs/2026-12-06-web-map-design.md`.
+- To fix later: the island box includes part of the Turkish coast (e.g. a red patch near
+  Ayvalik in 2020) that also counts in the hectares; mask to Lesvos land.
 - Design and plan: `docs/superpowers/specs/2026-12-05-burn-noise-filter-design.md`,
   `docs/superpowers/plans/2026-12-05-burn-noise-filter.md`.
 
