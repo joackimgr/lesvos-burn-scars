@@ -10,3 +10,7 @@ data/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Superpowers design notes and plans (local only)
+docs/superpowers/
+.superpowers/

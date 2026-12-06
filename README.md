@@ -25,7 +25,6 @@ This is a learning project, not an emergency or warning system.
   summer, the noise filter, a test against EFFIS on unseen years, and the export of the
   web map layers.
 - `site/`: the web map (Leaflet), published with GitHub Pages.
-- `docs/superpowers/`: design notes and plans.
 
 ## Setup
 
