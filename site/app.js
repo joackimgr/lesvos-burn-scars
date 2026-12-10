@@ -20,12 +20,14 @@ const summaryEl = document.getElementById("year-summary");
 const statusEl = document.getElementById("effis-status");
 const toggleDetected = document.getElementById("toggle-detected");
 const toggleEffis = document.getElementById("toggle-effis");
+const toggleRisk = document.getElementById("toggle-risk");
 
 let years = [];
 let detectedHa = {};
 let effisFires = null;          // array of GeoJSON features, or null until loaded
 let currentYear = null;
 let burnOverlay = null;
+let riskOverlay = null;         // one picture for all years, off until switched on
 
 const effisLayer = L.geoJSON(null, {
   style: {
@@ -161,6 +163,10 @@ toggleDetected.addEventListener("change", () => {
 toggleEffis.addEventListener("change", () => {
   if (toggleEffis.checked) effisLayer.addTo(map); else effisLayer.remove();
 });
+toggleRisk.addEventListener("change", () => {
+  // bringToBack: keep the fire layers drawn on top of the risk colours
+  if (toggleRisk.checked) riskOverlay.addTo(map).bringToBack(); else riskOverlay.remove();
+});
 
 // ---------- start ----------
 async function loadEffis() {
@@ -199,6 +205,11 @@ async function start() {
   burnOverlay = L.imageOverlay(`layers/burned_${latest}.png`, bounds, { interactive: false });
   burnOverlay.addTo(map);
   effisLayer.addTo(map);
+
+  if (layers.risk_bounds) {
+    riskOverlay = L.imageOverlay("layers/risk.png", layers.risk_bounds, { interactive: false });
+    document.getElementById("risk-layer").hidden = false;
+  }
 
   // Warm the browser cache so moving the slider feels instant.
   for (const y of years) new Image().src = `layers/burned_${y}.png`;

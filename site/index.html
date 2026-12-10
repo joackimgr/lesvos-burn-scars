@@ -39,6 +39,20 @@
             Click one for its date and size.</span>
         </span>
       </label>
+      <label class="layer" id="risk-layer" hidden>
+        <input type="checkbox" id="toggle-risk">
+        <span class="swatch swatch-risk" aria-hidden="true"></span>
+        <span>
+          <span class="layer-name">Fire risk (experimental)</span>
+          <span class="layer-note">Where a model expects fires, from terrain, greenness, land type
+            and distance to roads and villages. Same for every year.</span>
+          <span class="risk-key" aria-hidden="true">
+            <span><i class="key risk-5"></i>top 5%</span>
+            <span><i class="key risk-10"></i>top 10%</span>
+            <span><i class="key risk-20"></i>top 20% of the island</span>
+          </span>
+        </span>
+      </label>
     </fieldset>
 
     <p class="year-summary" id="year-summary" aria-live="polite"></p>
@@ -53,6 +67,11 @@
         light grass fires and autumn burns, and some red patches may be harvested fields or
         other changes rather than fire. The orange outlines come live from EFFIS and cover the
         whole year.</p>
+      <p>The purple risk layer comes from a random forest model trained on EFFIS fires since 2018.
+        Tested on fires it had not seen, it ranked a burned place above an unburned one about
+        7 times in 10 (AUC 0.69). It does well on the grassland fires of the west and poorly on
+        forest fires, because Lesvos has had too few of them to learn from. It shows relative risk
+        within the island, not the chance of a fire, and does not include weather.</p>
       <p>Contains modified Copernicus Sentinel-2 data, via Earth Search (Element 84).
         Fire perimeters: European Forest Fire Information System (EFFIS), European Commission
         Joint Research Centre. Base map: OpenStreetMap contributors.</p>

@@ -5,6 +5,9 @@
   --muted: #5d6b73;
   --burn: #dc1414;     /* same red as the PNG layers */
   --effis: #e07a00;
+  --risk-20: rgba(123, 50, 148, 0.27);   /* same colours as risk.png */
+  --risk-10: rgba(123, 50, 148, 0.55);
+  --risk-5: rgba(84, 22, 112, 0.82);
   --line: rgba(22, 58, 82, 0.16);
   --font: "Commissioner", system-ui, sans-serif;
 }
@@ -82,6 +85,7 @@ h1 {
   cursor: pointer;
 }
 
+.layer[hidden] { display: none; }
 .layer input { margin: 3px 0 0; accent-color: var(--sea); }
 
 .swatch {
@@ -92,6 +96,12 @@ h1 {
 }
 .swatch-detected { background: var(--burn); opacity: 0.85; }
 .swatch-effis { background: rgba(224, 122, 0, 0.18); border: 2px solid var(--effis); }
+.swatch-risk { background: linear-gradient(90deg, var(--risk-20), var(--risk-5)); }
+
+.risk-key { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; font-size: 0.75rem; color: var(--muted); }
+.risk-5 { background: var(--risk-5); }
+.risk-10 { background: var(--risk-10); }
+.risk-20 { background: var(--risk-20); }
 
 .layer-name { display: block; font-weight: 600; font-size: 0.95rem; }
 .layer-note { display: block; font-size: 0.82rem; line-height: 1.35; color: var(--muted); }
