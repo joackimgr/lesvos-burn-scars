@@ -118,6 +118,32 @@ New to remote sensing and GIS, so explain those from scratch.
   Repo is public (MIT). Design: `docs/superpowers/specs/2026-12-06-web-map-design.md`.
 - To fix later: the island box includes part of the Turkish coast (e.g. a red patch near
   Ayvalik in 2020) that also counts in the hectares; mask to Lesvos land.
+  (`fire_risk.ipynb` already does this: Lesvos = largest connected land piece of DEM > 0.)
+
+## Fire-risk model (step 9b, `fire_risk.ipynb`)
+- Grid: 100 m squares, same top-left as the burn maps, `from_origin(399960, 4361820, 100, 100)`,
+  shape (506, 700). Lesvos mask = biggest `ndimage.label` piece of elevation > 0: 165,122 squares.
+- Labels: EFFIS fires (Greek only) rasterized per period. Fire is rare: 1.9% of squares burned
+  2018-21, 3.6% 2022-26 (Vatera is ~2,600 ha of that).
+- Clues (11): elevation + slope (Copernicus DEM GLO-30 on AWS, 4 tiles N38/N39 E025/E026),
+  NDVI from the clearest June 2018 35SMD image (before the training fires), land-type shares
+  from ESA WorldCover 2020 (trees/shrubs/grass/crops/built; olives count as trees), distance to
+  roads, tracks and villages (OpenStreetMap via Overpass; the server sometimes answers 502, rerun).
+- Model: `RandomForestClassifier(200, min_samples_leaf=50)`. Grade = AUC on unseen fires.
+  Learn 2018-21, test 2022-26: fuel clues only 0.65 (= "grass share" alone); + roads/villages
+  **0.69**. Fires on Lesvos are FAR from villages and roads (remote pastures, forest).
+  Good on the western pasture fires, blind to forest fires (none before Vatera to learn from).
+- Tried and rejected: wider region (Chios, Samos, Ikaria, Lemnos). Train elsewhere / test
+  Lesvos = 0.54; random 10 km blocks = 0.56 on Lesvos. Each island burns differently, and
+  2018-21 had only one fire >= 300 ha in the whole region (Samos 2021).
+- Final model: retrained on all fires 2018-26, but predicts with **June 2026 NDVI**; with 2018
+  NDVI the Vatera scar came out as the riskiest place on the island.
+- Web layer: `site/layers/risk.png`, classes = island top 5/10/20% (scores are a ranking,
+  not probabilities), purple; `layers.json` gains `risk_bounds` and `risk_image`. Off by
+  default on the map, labelled experimental, no weather. Yearly update: change the June
+  date in section 5, rerun the notebook, commit, push.
+- Ideas not done: weather/season (dryness, wind), per-year features (NDVI each June instead
+  of 2018), calibrated probabilities, a PyTorch CNN (only worth it with far more fires).
 - Design and plan: `docs/superpowers/specs/2026-12-05-burn-noise-filter-design.md`,
   `docs/superpowers/plans/2026-12-05-burn-noise-filter.md`.
 
@@ -133,9 +159,9 @@ New to remote sensing and GIS, so explain those from scratch.
 - Sentinel-2 scenes in `data/sentinel2/<YYYY-MM-DD>/`.
 - Reference burn map from Copernicus EMS in `data/reference/`.
 - Work notebook: `vatera_2022.ipynb` (the whole case study).
-- Packages in `.venv` now also include geopandas.
+- Packages in `.venv` now also include geopandas and scikit-learn.
 
-## Roadmap (we are doing these in order; steps 1-7 done, next is 8)
+## Roadmap (we are doing these in order; steps 1-9 done, fire-risk layer v1 is live)
 Step 7 result: `burned_area(before_b08, before_b12, after_b08, after_b12, threshold=0.1)`
 in `vatera_2022.ipynb` returns (hectares, burned mask); water mask = before B08 < 0.05
 or NaN. Vatera: 2,307 ha with the water mask (was 2,336 without).
@@ -147,7 +173,7 @@ or NaN. Vatera: 2,307 ha with the water mask (was 2,336 without).
 6. Compare with the Copernicus EMS map (overlap, over- and under-detection).
 7. Add a cloud/shadow mask; wrap everything in a function.
 8. Scale up to the whole island and several years; build yearly layers.
-9. Web map with a year slider; then the fire-risk layer.
+9. Web map with a year slider; then the fire-risk layer (done: experimental, AUC 0.69).
 
 ## Known caveats
 - This is an informational / learning tool, not an emergency or warning system.

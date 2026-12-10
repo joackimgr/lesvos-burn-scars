@@ -16,6 +16,11 @@ This is a learning project, not an emergency or warning system.
   summer fires at 10 m detail and misses small fires, light grass fires and autumn burns.
 - **Orange: fires mapped by EFFIS** (European Forest Fire Information System), loaded
   live from EFFIS for the selected year, including small and autumn fires.
+- **Purple: fire risk (experimental, off by default).** A random forest trained on EFFIS
+  fires since 2018, using terrain, greenness (NDVI), land type and distance to roads and
+  villages on 100 m squares. Shown as the island's top 5%, 10% and 20% riskiest places.
+  Tested on 2022-2026 fires it had not seen, it scores an AUC of 0.69: good on the
+  grassland fires of the west, weak on forest fires. Relative risk only, no weather.
 
 ## How it was built
 
@@ -24,6 +29,8 @@ This is a learning project, not an emergency or warning system.
 - `lesvos_scale_up.ipynb`: Sentinel-2 via STAC (Earth Search), the whole island for every
   summer, the noise filter, a test against EFFIS on unseen years, and the export of the
   web map layers.
+- `fire_risk.ipynb`: the fire-risk model (clues, table, test on unseen years, final model
+  and its web layer).
 - `site/`: the web map (Leaflet), published with GitHub Pages.
 
 ## Setup
@@ -41,4 +48,5 @@ a Copernicus Browser export and the EMSR607 vector package in `data/` (not in th
 
 Contains modified Copernicus Sentinel-2 data. Fire perimeters: EFFIS, European Commission
 Joint Research Centre. Vatera reference: Copernicus Emergency Management Service, EMSR607.
-Base map: OpenStreetMap contributors.
+Elevation: Copernicus DEM GLO-30. Land cover: ESA WorldCover 2020.
+Base map, roads and villages: OpenStreetMap contributors.
