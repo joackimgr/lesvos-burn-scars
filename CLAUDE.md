@@ -138,8 +138,12 @@ New to remote sensing and GIS, so explain those from scratch.
   2018-21 had only one fire >= 300 ha in the whole region (Samos 2021).
 - Final model: retrained on all fires 2018-26, but predicts with **June 2026 NDVI**; with 2018
   NDVI the Vatera scar came out as the riskiest place on the island.
-- Web layer: `site/layers/risk.png`, classes = island top 5/10/20% (scores are a ranking,
-  not probabilities), purple; `layers.json` gains `risk_bounds` and `risk_image`. Off by
+- Web layer: `site/layers/risk.png`, classes = top 5/10/20% of places NOT burned 2018-26
+  (scores are a ranking, not probabilities), purple. Burned squares are hidden: they are
+  already on the map, and the fresh Vatera scar looked risky. (Decided after feedback that
+  the map should show places that have not burned yet. Effect is modest: the west still
+  dominates, now in the gaps between old fires; repeat burns are 7x likelier: 23% vs 3%.)
+  `layers.json` gains `risk_bounds` and `risk_image`. Off by
   default on the map, labelled experimental, no weather. Yearly update: change the June
   date in section 5, rerun the notebook, commit, push.
 - Ideas not done: weather/season (dryness, wind), per-year features (NDVI each June instead

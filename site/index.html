@@ -43,13 +43,14 @@
         <input type="checkbox" id="toggle-risk">
         <span class="swatch swatch-risk" aria-hidden="true"></span>
         <span>
-          <span class="layer-name">Fire risk (experimental)</span>
-          <span class="layer-note">Where a model expects fires, from terrain, greenness, land type
-            and distance to roads and villages. Same for every year.</span>
+          <span class="layer-name">Fire risk where it hasn't burned yet (experimental)</span>
+          <span class="layer-note">Places with no fire since 2018 that look like places that
+            burned, from terrain, greenness, land type and distance to roads and villages.
+            Same for every year.</span>
           <span class="risk-key" aria-hidden="true">
             <span><i class="key risk-5"></i>top 5%</span>
             <span><i class="key risk-10"></i>top 10%</span>
-            <span><i class="key risk-20"></i>top 20% of the island</span>
+            <span><i class="key risk-20"></i>top 20% of unburned places</span>
           </span>
         </span>
       </label>
@@ -70,7 +71,8 @@
       <p>The purple risk layer comes from a random forest model trained on EFFIS fires since 2018.
         Tested on fires it had not seen, it ranked a burned place above an unburned one about
         7 times in 10 (AUC 0.69). It does well on the grassland fires of the west and poorly on
-        forest fires, because Lesvos has had too few of them to learn from. It shows relative risk
+        forest fires, because Lesvos has had too few of them to learn from. Places that already
+        burned since 2018 are left out of it, since they are shown by the fire layers. It shows relative risk
         within the island, not the chance of a fire, and does not include weather.</p>
       <p>Contains modified Copernicus Sentinel-2 data, via Earth Search (Element 84).
         Fire perimeters: European Forest Fire Information System (EFFIS), European Commission

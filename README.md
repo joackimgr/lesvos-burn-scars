@@ -18,7 +18,8 @@ This is a learning project, not an emergency or warning system.
   live from EFFIS for the selected year, including small and autumn fires.
 - **Purple: fire risk (experimental, off by default).** A random forest trained on EFFIS
   fires since 2018, using terrain, greenness (NDVI), land type and distance to roads and
-  villages on 100 m squares. Shown as the island's top 5%, 10% and 20% riskiest places.
+  villages on 100 m squares. Shown only where it has not burned since 2018, as the top
+  5%, 10% and 20% riskiest of those places ("where could the next new fire be?").
   Tested on 2022-2026 fires it had not seen, it scores an AUC of 0.69: good on the
   grassland fires of the west, weak on forest fires. Relative risk only, no weather.
 
